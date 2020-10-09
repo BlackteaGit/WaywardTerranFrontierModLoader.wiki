@@ -28,7 +28,7 @@ To examine the original code you can use any decompiler, i recommend using [dnSp
 
 Most of the game code is contained within WTF.exe, you can start by searching for ingame text surrounding the game element that you want to change or any logical name for a method/variable that it could possible contain.
 
-For example, let's say that you want to replace the version text the main menu with your own text, you type in "version" into the dnSpy search. Along the results you will find a variable named "version" in the class "CoOpSpRpG.CONFIG"
+For example, let's say that you want to replace the version text in the main menu with your own text, you type in "version" into the dnSpy search. Along the results you will find a variable named "version" in the class "CoOpSpRpG.CONFIG"
 "Analyse" it in submenu after you right click the search result. It looks like this variable is used by CoOpSpRpG.RootMenuRev2.Draw(GameTime, SpriteBatch) : void, which renders the main menu.
 
 Now you have different options, what you can do:
