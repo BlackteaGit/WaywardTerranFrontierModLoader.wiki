@@ -14,6 +14,11 @@ Prefix runs before the patched method. It is mainly used to change input paramet
 
 Postfix runs after the patched method. It is mainly used to change outputs, append logic, or clean up after Prefix. Postfix patches always run and cannot be disabled by Prefix patches.
 
+Transpiler patches are not methods that are executed together with the original but instead are called in an earlier stage where the instructions of the original are fed into the transpiler so it can process and change them, to finally output the instructions that will build the new original.
+
+Finalizer patch is a static method that handles exceptions and can change them. It is the only patch type that is immune to exceptions thrown by the original method or by any applied patches. The other patch types are considered part of the original and may not get executed when an exception occurs.
+
+Reverse ptch patches your methods instead of foreign original methods. To use it, you define a stub that looks like the original in some way and patch the original onto your stub which you can easily call from your own code. You can even transpile the result during the process. It is usefull to call private methods in their original form or modyfy them with your own code.
 
 ## Researching the game code
 
