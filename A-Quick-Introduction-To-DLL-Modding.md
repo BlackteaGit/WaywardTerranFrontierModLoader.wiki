@@ -50,7 +50,7 @@ Optionally, rename Class1, change namespace, and fill in Assembly Information, s
 Now you can start writing your mod code.
 
 ### Mod interfacing
-Define your patch class as an interface of IWTFMod class from WTFModLoader.dll, you will also need to specify the loading order priority of your mod (Low,Normal,High).
+Define your patch class as an interface of IWTFMod class from WTFModLoader.dll, you will also need to specify the loading order priority of your mod (Low, Normal, High).
 
 ```
 using HarmonyLib;
