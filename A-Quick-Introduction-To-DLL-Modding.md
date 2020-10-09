@@ -18,7 +18,7 @@ For most games without official mod support the modding community uses [Harmony]
 
 **Finalizer** patch is a static method that handles exceptions and can change them. It is the only patch type that is immune to exceptions thrown by the original method or by any applied patches. The other patch types are considered part of the original and may not get executed when an exception occurs.
 
-**Reverse Patch** patches your methods instead of foreign original methods. To use it, you define a stub that looks like the original in some way and patch the original onto your stub which you can easily call from your own code. You can even transpile the result during the process. It is usefull to call private methods in their original form or modyfy them with your own code.
+**Reverse Patch** patches your own methods instead of foreign original methods. To use it, you define a stub that looks like the original in some way and patch the original code onto your stub which you can easily call from your own code. You can even transpile the result during the process. It is usefull for calling private methods in their original form or modyfy them with your own code.
 
 ## Researching the game code
 
