@@ -104,12 +104,14 @@ For example, this is how you create a prefix patch for RootMenuRev2.Draw, where 
  // This "tag" allows Harmony to find this class and apply it as a patch.
  [HarmonyPatch(typeof(RootMenuRev2), "Draw")]
 
-    // Class can have any name, but must be static.
+    // Class can have any name.
     public class RootMenuRev2_Draw
     {
 
         //run this method as prefix
         [HarmonyPrefix]
+
+        //the patch method must be static
         private static void Prefix()
         {
 
