@@ -84,7 +84,7 @@ namespace Hello_World
       public void Initialize()
         {
             // create new harmony instance
-            Harmony harmony = new Harmony("blacktea.HalloWorld");
+            Harmony harmony = new Harmony("blacktea.HelloWorld");
 
             // harmony will execute all classes with [HarmonyPatch] tag.
             harmony.PatchAll();
@@ -186,7 +186,7 @@ namespace Hello_World
         public ModLoadPriority Priority => ModLoadPriority.Normal;
         public void Initialize()
         {
-            Harmony harmony = new Harmony("blacktea.HalloWorld");
+            Harmony harmony = new Harmony("blacktea.HelloWorld");
             harmony.PatchAll();
         }
 
