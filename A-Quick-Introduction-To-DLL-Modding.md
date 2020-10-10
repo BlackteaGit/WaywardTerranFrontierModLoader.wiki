@@ -101,7 +101,8 @@ The "easy" way to create a Harmony Patch is to create one class for each patched
 For example, this is how you create a prefix patch for RootMenuRev2.Draw, where you replace the value of CONFIG.version with your own text before the method run:
 
 ```
- // This "tag" allows Harmony to find this class and apply it as a patch.
+ // This tag allows Harmony to find this class and apply it as a patch.
+ // "RootMenuRev2" the name of the class that we apply our patch on, "Draw" is the method we want to patch
  [HarmonyPatch(typeof(RootMenuRev2), "Draw")]
 
     // Class can have any name.
