@@ -18,7 +18,7 @@ For most games without official mod support the modding community uses [Harmony]
 
 **Finalizer** patch is a static method that handles exceptions and can change them. It is the only patch type that is immune to exceptions thrown by the original method or by any applied patches. The other patch types are considered part of the original and may not get executed when an exception occurs.
 
-**Reverse Patch** patches your own methods instead of foreign original methods. To use it, you define a stub that looks like the original in some way and patch the original code onto your stub which you can easily call from your own code. You can even transpile the result during the process. It is usefull for calling private methods in their original form or modyfy them with your own code.
+**Reverse Patch** patches your own methods instead of foreign original methods. To use it, you define a stub that looks like the original in some way and patch the original code onto your stub which you can easily call from your own code. You can even transpile the result during the process. It is useful for calling private methods in their original form or modify them with your own code.
 
 ## Researching the game code
 
@@ -40,17 +40,17 @@ Now you have different options, what you can do:
 
 ## Starting a new mod
 
-Install and launch Visual Studio (not VS Code). During setup, pick the ".NET desktop development" workload (not Game development).
+Install and launch [Visual Studio](https://visualstudio.microsoft.com/) (not VS Code). During setup, pick the ".NET desktop development" workload (not Game development).
 
 Create a new project of type "Class Library (.NET Framework)". (Not WPF, not App, not Control, not .NET Standard, not .NET Core.) When done, you should see a vanilla Class1.
 
 Download and install the latest release of [WTFModLoader](https://github.com/BlackteaGit/WaywardTerranFrontierModLoader/releases).
 
-In Solution Explorer, right-click "References", browse WTF.exe and add it. Select the new reference and set "Copy Local" to False. Same goes for "MonoGame.Framework.dll" and "WTFModLoader.dll".
+In Solution Explorer, right-click ["References"](https://docs.microsoft.com/en-us/visualstudio/ide/managing-references-in-a-project?view=vs-2019), browse WTF.exe and add it. Select the new reference and set "Copy Local" to False. Same goes for "MonoGame.Framework.dll" and "WTFModLoader.dll".
 
 Still in Solution Explorer, right-click the project, select "Manage NuGet Packages". Find "Lib.Harmony" and Install the version 2.0.2. Again set its Copy Local to False.
 
-Optionally, rename Class1, change namespace, and fill in Assembly Information, such as mod title, your name, copyright etc. Build the project to make sure there is no error.
+Optionally, rename Class1, change namespace, and fill in Assembly Information, such as mod title, your name, copyright etc. [Build](https://docs.microsoft.com/en-us/visualstudio/ide/building-and-cleaning-projects-and-solutions-in-visual-studio?view=vs-2019) the project to make sure there is no error.
 
 Now you can start writing your mod code.
 
@@ -133,7 +133,7 @@ Another more advanced solution would be bypassing the draw call during the execu
         [HarmonyPrefix]
         
         // we are using a special harmony variable __state as argument, which can transfer data between prefix and postfix patches
-        // including ref before the argument will allow us to address the variable by reference insted of by its value
+        // including ref before the argument will allow us to address the variable by reference so its value can be changed outside our method
         private static void Prefix(ref string __state)
         {
 
@@ -255,7 +255,7 @@ Your file should have the following structure:
   "Version": "1.0"
 }
 ```
-If you want to add any dependancies to your mod:
+If you want to add any dependencies to your mod:
 ```
 {
   "Name": "Hello World",
@@ -282,7 +282,7 @@ Harmony's PatchAll throws on errors. The Patch method allows far more control.
 
 Very short methods may be inlined on the fly; its patches would not run. Must modify every method that call it.
 
-Official Harmony documantation: https://harmony.pardeike.net/articles/intro.html
+Official Harmony documentation: https://harmony.pardeike.net/articles/intro.html
 
 A good summary of Harmony functionality:
 https://outward.gamepedia.com/Advanced_Modding_Guide/Hooks
