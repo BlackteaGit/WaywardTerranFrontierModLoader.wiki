@@ -278,6 +278,9 @@ If you want to add any dependencies to your mod:
 
 ### Final Notes
 
+You can check my github repositories for more examples, most of my mods will be available with source code there
+https://github.com/BlackteaGit?tab=repositories
+
 Harmony's PatchAll throws on errors. The Patch method allows far more control.
 
 Very short methods may be inlined on the fly; its patches would not run. Must modify every method that call it.
