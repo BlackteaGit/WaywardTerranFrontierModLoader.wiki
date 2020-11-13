@@ -48,7 +48,7 @@ Download and install the latest release of [WTFModLoader](https://github.com/Bla
 
 In Solution Explorer, right-click ["References"](https://docs.microsoft.com/en-us/visualstudio/ide/managing-references-in-a-project?view=vs-2019), browse WTF.exe and add it. Select the new reference and set "Copy Local" to False. Same goes for "MonoGame.Framework.dll" and "WTFModLoader.dll".
 
-Still in Solution Explorer, right-click the project, select "Manage NuGet Packages". Find "Lib.Harmony" and Install the version 2.0.2. Again set its Copy Local to False.
+Still in Solution Explorer, right-click the project, select "Manage NuGet Packages". Find "Lib.Harmony" and Install the version 2.X.X. Again set its Copy Local to False.
 
 Optionally, rename Class1, change namespace, and fill in Assembly Information, such as mod title, your name, copyright etc. [Build](https://docs.microsoft.com/en-us/visualstudio/ide/building-and-cleaning-projects-and-solutions-in-visual-studio?view=vs-2019) the project to make sure there is no error.
 
