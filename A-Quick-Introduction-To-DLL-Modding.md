@@ -264,9 +264,7 @@ If you want to add any dependencies to your mod:
   "Dependencies": [
     {
       "Name": "Non-Existent Mod",
-      "Version": "1.2"
-    }
-    {
+      "Version": "1.2",
       "Name": "Another Non-Existent Mod",
       "Version": "0.2"
     }
