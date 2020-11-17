@@ -245,7 +245,7 @@ Add this file to your "Mods" directory and launch the game to see it works. (If 
 
 
 ### Mod metadata
-WTFModLoader uses metadata to identify patches and resolve any dependencies between mods. To define the properties of your patch, simple create a text file with exact same name as your mod file and change the file extension to .json 
+WTFModLoader uses metadata to identify patches and resolve any dependencies or conflicts between mods, check the compatibility with the current game and WTFML version. To define the properties of your patch, simple create a text file with exact same name as your mod file and change the file extension to .json 
 
 Your file should have the following structure:
 ```
@@ -271,8 +271,7 @@ If you want to add any dependencies to your mod:
   ]
 }
 ```
-
-
+Please visit the [Mod Format Documentation](https://github.com/BlackteaGit/WaywardTerranFrontierModLoader/wiki/Mod-Format-Documentation) page to learn how to define conflicting mods and version checks.
 
 ### Final Notes
 
