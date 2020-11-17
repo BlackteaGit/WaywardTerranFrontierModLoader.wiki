@@ -26,12 +26,15 @@ namespace MyDummyMod
 Any mod may optionally ship with a metadata file which should be named similarly to the mod's containing assembly. The expected extension for these files is .json. As an example, if I ship a mod with a DLL named DummyMod.dll then the metadata file should be named DummyMod.json.
 
 Mod Metadata Format
-The mod metadata format is simply the ModMetadata class found in WTFModLoader/WTFModLoader/Manager/ModMetadata.cs serialized to JSON. There are four main fields:
+The mod metadata format is simply the ModMetadata class found in WTFModLoader/WTFModLoader/Manager/ModMetadata.cs serialized to JSON. There are seven main fields:
 
-string Name
-string Description
-string Version
-List<ModMetadata> Dependencies
+-string Name
+-string Description
+-string Version
+-List<ModMetadata> Dependencies
+-List<ModMetadata> Conflicts
+-string Gameversion
+-string Loaderversion
 
 Each field may be filled in any form that Newtonsoft.JSON will deserialize. For example, you do not need to insert an object which matches the Version class structure.
 
@@ -46,7 +49,15 @@ Example Metadata File
       "Name": "Another Non-Existent Mod",
       "Version": "1.2"
     }
-  ]
+  ],
+  "Conflicts": [
+    {
+      "Name": "Incompatible Mod",
+      "Version": "0.1"
+    }
+  ],
+  "Gameversion": "0.9",
+  "Loaderversion": "0.2"
 }
 ```
 
@@ -84,3 +95,71 @@ DummyMod.json
 ```
 Note: The dependency defined in this case must exactly match the Name and Version in the metadata file for RootDummyMod. If the mod does not define a metadata file then a default one is loaded (more on that in Mod Metadata).
 
+# Mod Conflicts
+
+The Conflicts field has the same type as Dependencies and is resolved in similar manner. For every loaded mod the mod loader scans all mods for metadata which is defined as conflicting. It will comapre the Name field and Version field to all given conflict definitions. If any of them is found, the mod will not be loaded.
+
+
+Example
+If i know that my DummyMod calls methods that are pathced by Incompatible Mod and Another Incompatible Mod, which for example will result in calling methods from those mods before instance initialization, then I would need to prevent loading my mod if the conflicting mods are present. I would define my metadata file as such:
+
+DummyMod.json
+```
+{
+  "Name": "Dummy Mod",
+  "Version": "1.0",
+  "Conflicts": [
+    {
+      "Name": "Incompatible Mod",
+      "Version": "0.1",
+      "Name": "Another Incompatible Mod",
+      "Version": "0.7"
+    }
+  ]
+}
+```
+
+# Mod Gameversion
+
+This field can be used to define a version of the game, which is required for the mod. In the current build you have two options to define game version requirement for your mod. You can define the exact game version that your mod supports, or you can define from which version on the game will be compatible with your mod.
+ 
+The first option will be useful if a new game patch is released, which no longer supports your mod. Until you can provide an updated version, you can mark your mod with the last game version it is compatible with. With any other version of the game the mod loader will not load your mod.
+The second option can be used to define the earliest compatible game version. The mod loader will assume that any game version with greater number then the defined is supported and will load you mod based on this assumption.
+
+To define the single compatible game version I copy the full version string from the game. For example if the last/only supported version for my patch has the version label "0.6.3.05 Fish Extract" in main menu, then this is what I define in my metadata. Any other version of the game will not load the mod.
+
+DummyMod.json
+```
+{
+  "Name": "Dummy Mod",
+  "Version": "1.0",
+  "Gameversion": "0.6.3.05 Fish Extract"
+}
+```
+On the other hand if I want to define my mod as compatible with any game version beginning with "0.8.4.02 Helpful Entropy", I define the first 5 characters of the version label "0.8.4" or the first 3 characters "0.8". Basically in its current implementation the mod loader looks how many characters I have in my game version definition. If it is exactly 3 or exactly 5 characters then the loader will cut the current game version from the game assembly to the same amount of characters and compare the value as number with value of my definition. If the number is greater or same, the mod will be loaded.
+
+DummyMod.json
+```
+{
+  "Name": "Dummy Mod",
+  "Version": "1.0",
+  "Gameversion": "0.8.4"
+}
+```
+
+If I define more then 5 characters, the loader will handle it as exact version definition and compare it to the whole label. Like in the first example. If I have 1, 2 or 4 characters, the loader will write in the log file that the format is unknown and will not load the mod.
+
+# Mod Loaderversion
+
+This field is implemented to handle any mods which are made for a future version of the WTFML and might not be compatible with the current version. To prevent possible crashes it will disable any mods which are defined for a greater WTFML version.
+
+For example given the current "0.2" WTFML version, if the future WTFML version "0.3" would inject the loader earlier in the game loading process, new methods will become availble for patching. If future mods will be patching those methods they will not work with the current "0.2" version. In case somebody trys to load my Future Dummy Mod on the current mod loader, I can define it as compatible with "0.3" (and greater) to be disabled for any earlier version of mod loader (beginning with 0.2, as 0.1 has not implemented this function yet and will probably crash).
+
+DummyMod.json
+```
+{
+  "Name": "Future Dummy Mod",
+  "Version": "1.0",
+  "Loaderversion": "0.3"
+}
+```
