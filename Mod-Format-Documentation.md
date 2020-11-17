@@ -97,7 +97,7 @@ Note: The dependency defined in this case must exactly match the Name and Versio
 
 # Mod Conflicts
 
-The Conflicts field has the same type as Dependencies and is resolved in similar manner. For every loaded mod the mod loader scans all mods for metadata which is defined as conflicting. It will comapre the Name field and Version field to all given conflict definitions. If any of them is found, the mod will not be loaded.
+The optional Conflicts field has the same type as Dependencies and is resolved in similar manner. For every loaded mod the mod loader scans all mods for metadata which is defined as conflicting. It will comapre the Name field and Version field to all given conflict definitions. If any of them is found, the mod will not be loaded.
 
 
 Example
@@ -121,7 +121,7 @@ DummyMod.json
 
 # Mod Gameversion
 
-This field can be used to define a version of the game, which is required for the mod. In the current build you have two options to define game version requirement for your mod. You can define the exact game version that your mod supports, or you can define from which version on the game will be compatible with your mod.
+This optional field can be used to define a version of the game, which is required for the mod. In the current build you have two options to define game version requirement for your mod. You can define the exact game version that your mod supports, or you can define from which version on the game will be compatible with your mod.
  
 The first option will be useful if a new game patch is released, which no longer supports your mod. Until you can provide an updated version, you can mark your mod with the last game version it is compatible with. With any other version of the game the mod loader will not load your mod.
 The second option can be used to define the earliest compatible game version. The mod loader will assume that any game version with greater number then the defined is supported and will load you mod based on this assumption.
@@ -151,7 +151,7 @@ If I define more then 5 characters, the loader will handle it as exact version d
 
 # Mod Loaderversion
 
-This field is implemented to handle any mods which are made for a future version of the WTFML and might not be compatible with the current version. To prevent possible crashes it will disable any mods which are defined for a greater WTFML version.
+This optional field is implemented to handle any mods which are made for a future version of the WTFML and might not be compatible with the current version. To prevent possible crashes it will disable any mods which are defined for a greater WTFML version.
 
 For example given the current "0.2" WTFML version, if the future WTFML version "0.3" would inject the loader earlier in the game loading process, new methods will become availble for patching. If future mods will be patching those methods they will not work with the current "0.2" version. In case somebody trys to load my Future Dummy Mod on the current mod loader, I can define it as compatible with "0.3" (and greater) to be disabled for any earlier version of mod loader (beginning with 0.2, as 0.1 has not implemented this function yet and will probably crash).
 
