@@ -100,8 +100,8 @@ Note: The dependency defined in this case must exactly match the Name and Versio
 The optional Conflicts field has the same type as Dependencies and is resolved in similar manner. For every loaded mod the mod loader scans all mods for metadata which is defined as conflicting. It will comapre the Name field and Version field to all given conflict definitions. If any of them is found, the mod will not be loaded.
 
 
-Example
-If i know that my DummyMod calls methods that are pathced by Incompatible Mod and Another Incompatible Mod, which for example will result in calling methods from those mods before instance initialization, then I would need to prevent loading my mod if the conflicting mods are present. I would define my metadata file as such:
+Example:
+If i know that my DummyMod calls methods that are patched by Incompatible Mod and Another Incompatible Mod, which for example will result in setting instance variables from those mods before instance initialization, then I would need to prevent loading my mod if the conflicting mods are present. I would define my metadata file as such:
 
 DummyMod.json
 ```
