@@ -136,7 +136,7 @@ DummyMod.json
   "Gameversion": "0.6.3.05 Fish Extract"
 }
 ```
-On the other hand if I want to define my mod as compatible with any game version beginning with "0.8.4.02 Helpful Entropy", I define the first 5 characters of the version label "0.8.4" or the first 3 characters "0.8". Basically in its current implementation the mod loader looks how many characters I have in my game version definition. If it is exactly 3 or exactly 5 characters then the loader will cut the current game version from the game assembly to the same amount of characters and compare the value as number with value of my definition. If the number is greater or same, the mod will be loaded.
+On the other hand if I want to define my mod as compatible with any game version beginning with "0.8.4.xx XXXXX XXXX", I define the first 5 characters of the version label "0.8.4". For compatibility beginning with "0.8.x.xx XXXXX XXXX" i define the first 3 characters "0.8". Basically in its current implementation the mod loader checks how many characters I have in my game version definition. If it is exactly 3 or exactly 5 characters then the loader will cut the current game version from the game assembly to the same amount of characters and compare the value as number with value of my definition. If the number is greater or same, the mod will be loaded.
 
 DummyMod.json
 ```
