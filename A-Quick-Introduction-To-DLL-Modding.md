@@ -286,3 +286,6 @@ Official Harmony documentation: https://harmony.pardeike.net/articles/intro.html
 
 A good summary of Harmony functionality:
 https://outward.gamepedia.com/Advanced_Modding_Guide/Hooks
+
+A Guide on how to use Reflection for accessing private fields and methods:
+https://outward.gamepedia.com/Advanced_Modding_Guide/Reflection
