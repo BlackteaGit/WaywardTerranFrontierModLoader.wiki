@@ -84,7 +84,7 @@ DummyMod.json
   ]
 }
 ```
-# Mod Author
+# Mod Description
 
 You can add description of your mod by setting "Description": "" attributes:
 
