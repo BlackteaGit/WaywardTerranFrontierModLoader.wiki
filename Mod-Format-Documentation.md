@@ -66,6 +66,44 @@ If the mod loader cannot find or cannot load an appropriate metadata file for a 
 
 No other fields are defaulted.
 
+# Mod Author
+
+You can define the author of your mod by setting "Author": "" attributes:
+
+DummyMod.json
+```
+{
+  "Name": "Dummy Mod",
+  "Version": "1.0",
+  "Dependencies": [
+    {
+      "Name": "RootDummyMod",
+      "Version": "1.2",
+      "Author": "blacktea"
+    }
+  ]
+}
+```
+# Mod Author
+
+You can add description of your mod by setting "Description": "" attributes:
+
+DummyMod.json
+```
+{
+  "Name": "Dummy Mod",
+  "Version": "1.0",
+  "Dependencies": [
+    {
+      "Name": "RootDummyMod",
+      "Version": "1.2",
+      "Author": "blacktea",
+      "Description": "This is a dummy mod"
+    }
+  ]
+}
+```
+
 # Mod Dependencies
 
 The Dependencies field in the mod metadata file is of type List<ModMetadata>. What this means is that as long as you provide objects which can deserialize to the ModMetadata class then the mod loader will be happy with them.
