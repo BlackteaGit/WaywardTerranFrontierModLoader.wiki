@@ -157,7 +157,7 @@ DummyMod.json
 }
 ```
 
-# Mod Gameversion
+# Mod Game Version
 
 This optional field can be used to define a version of the game, which is required for the mod. In the current build you have two options to define game version requirement for your mod. You can define the exact game version that your mod supports, or you can define from which version on the game will be compatible with your mod.
  
@@ -187,7 +187,7 @@ DummyMod.json
 
 If I define more then 5 characters, the loader will handle it as exact version definition and compare it to the whole label. Like in the first example. If I have 1, 2 or 4 characters, the loader will write in the log file that the format is unknown and will not load the mod.
 
-# Mod Loaderversion
+# Mod Loader Version
 
 This optional field is implemented to handle any backward compatibility issues in the future. Mods which are made for a more recent version of the WTFML and might not be compatible with the given version. To prevent possible crashes it will disable any mods which are defined for a greater WTFML version.
 
