@@ -233,7 +233,7 @@ namespace Hello_World
 
 
 ### Deploy
-In Visual Studio's toolbar, change build config from "Debug" to "Release". This helps make your mod smaller and faster.
+In Visual Studio's toolbar, choose build config "Debug".
 
 Build the project. If nothing goes wrong, right-click the project and open in File Explorer. Go to bin\Release, and you should see a DLL file.
 
